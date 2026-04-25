@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steps of Knights</title>
+    <link rel="shortcut icon" href="images/logo/favicon.webp" type="image/x-icon"/>
+    <!-- bootstrap-icons style CDN-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"/>
+    <!-- owl.carousel style CDN-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"/>
+    <!-- nice-select style CDN-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css"/>
+    <!-- fancy box style CDN-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.css"/>
+    <!-- Date Range Picker style CDN-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css"/>
+    <!-- leaflet  style CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css"/>
+    <!-- animation style -->
+    <link rel="stylesheet" href="css/vendor/animation-rtl.css"/>
+    <!-- bootstrap rtl style CDN-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.rtl.min.css"/>
+    <link rel="stylesheet" href="css/main-rtl.css"/>
+  </head>
+  <body> 
+    <!-- start Notification modal -->
+    <div class="main-modal modal fade" id="addNotificationModal" data-bs-backdrop="static" data-bs-keyboard="false">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="section-head">ارسال اشعار للعميل</h4>
+          </div>
+          <div class="modal-body">
+            <form class="main-form" id="notificationForm" action="#">
+              <div class="form-group"> 
+                <textarea class="form-control" name="notificationDescription" id="notificationDescription" placeholder="ادخل اشعار"></textarea>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button class="main-button main-primary fill" type="submit" form="notificationForm">ارسال</button>
+            <button class="main-button main-primary outline" type="button" data-bs-dismiss="modal">الغاء</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End Notification modal -->
+    <!-- Start NavBar-->
+    <!-- start top navbar-->
+    <div class="top-navbar">
+      <div class="container">
+        <div class="top-navbar__wrapper">
+          <ul class="top-navbar__navbar">
+            <li class="nav-item"><a class="nav-link custom-toggler" data-target="#dropdown-profile" href="javascript:void(0)"> 
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                  <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M20.5899 22C20.5899 18.13 16.7399 15 11.9999 15C7.25991 15 3.40991 18.13 3.40991 22" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg></a></li>
+            <li class="nav-item"><a class="nav-link custom-toggler" data-target="#dropdown-notification" href="javascript:void(0)"> 
+                <div class="badge">4</div>
+                <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12.02 2.90991C8.70997 2.90991 6.01997 5.59991 6.01997 8.90991V11.7999C6.01997 12.4099 5.75997 13.3399 5.44997 13.8599L4.29997 15.7699C3.58997 16.9499 4.07997 18.2599 5.37997 18.6999C9.68997 20.1399 14.34 20.1399 18.65 18.6999C19.86 18.2999 20.39 16.8699 19.73 15.7699L18.58 13.8599C18.28 13.3399 18.02 12.4099 18.02 11.7999V8.90991C18.02 5.60991 15.32 2.90991 12.02 2.90991Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"></path>
+                  <path d="M13.87 3.19994C13.56 3.10994 13.24 3.03994 12.91 2.99994C11.95 2.87994 11.03 2.94994 10.17 3.19994C10.46 2.45994 11.18 1.93994 12.02 1.93994C12.86 1.93994 13.58 2.45994 13.87 3.19994Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M15.02 19.0601C15.02 20.7101 13.67 22.0601 12.02 22.0601C11.2 22.0601 10.44 21.7201 9.90002 21.1801C9.36002 20.6401 9.02002 19.8801 9.02002 19.0601" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10"></path>
+                </svg></a></li>
+            <li class="nav-item"><a class="nav-link" href="compare.html"> 
+                <div class="badge">4</div>
+                <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.28 10.45L21 6.72998L17.28 3.01001" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M3 6.72998H21" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M6.71997 13.55L3 17.27L6.71997 20.99" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M21 17.27H3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg></a></li>
+            <li class="nav-item"><a class="nav-link" href="wishlist.html"> 
+                <div class="badge">4</div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                  <path d="M12.62 20.8101C12.28 20.9301 11.72 20.9301 11.38 20.8101C8.48 19.8201 2 15.6901 2 8.6901C2 5.6001 4.49 3.1001 7.56 3.1001C9.38 3.1001 10.99 3.9801 12 5.3401C13.01 3.9801 14.63 3.1001 16.44 3.1001C19.51 3.1001 22 5.6001 22 8.6901C22 15.6901 15.52 19.8201 12.62 20.8101Z" stroke="#363636" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg></a></li>
+            <li class="nav-item d-block d-lg-none"><a class="nav-link custom-toggler" data-target="#dropdown-cart" href="javascript:void(0)"> 
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                  <path d="M2 2H3.74001C4.82001 2 5.67 2.93 5.58 4L4.75 13.96C4.61 15.59 5.89999 16.99 7.53999 16.99H18.19C19.63 16.99 20.89 15.81 21 14.38L21.54 6.88C21.66 5.22 20.4 3.87 18.73 3.87H5.82001" stroke="#363636" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M16.25 22C16.9404 22 17.5 21.4404 17.5 20.75C17.5 20.0596 16.9404 19.5 16.25 19.5C15.5596 19.5 15 20.0596 15 20.75C15 21.4404 15.5596 22 16.25 22Z" stroke="#363636" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M8.25 22C8.94036 22 9.5 21.4404 9.5 20.75C9.5 20.0596 8.94036 19.5 8.25 19.5C7.55964 19.5 7 20.0596 7 20.75C7 21.4404 7.55964 22 8.25 22Z" stroke="#363636" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M9 8H21" stroke="#363636" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg></a></li>
+            <li class="nav-item"><a class="nav-link custom-toggler" data-target="#dropdown-search" href="javascript:void(0)"> 
+                <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11.5 21C16.7467 21 21 16.7467 21 11.5C21 6.25329 16.7467 2 11.5 2C6.25329 2 2 6.25329 2 11.5C2 16.7467 6.25329 21 11.5 21Z" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M22 22L20 20" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg></a></li>
+          </ul>
+          <ul class="top-navbar__navbar">
+            <li class="dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">العربية</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item active" href="order-details.html">العربية</a></li>
+                <li><a class="dropdown-item" href="order-details-en.html">الانجليزية</a></li>
+              </ul>
+            </li>
+            <li class="dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">دولار</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="javascript:void(0)">دولار</a></li>
+                <li><a class="dropdown-item" href="javascript:void(0)">ريال سعودي</a></li>
+                <li><a class="dropdown-item active" href="javascript:void(0)">جنية مصري</a></li>
+                <li><a class="dropdown-item" href="javascript:void(0)">يورو</a></li>
+                <li><a class="dropdown-item" href="javascript:void(0)">ين ياباني</a></li>
+                <li><a class="dropdown-item" href="javascript:void(0)">ليره</a></li>
+                <li><a class="dropdown-item" href="javascript:void(0)">دينار</a></li>
+                <li><a class="dropdown-item" href="javascript:void(0)">شيكل</a></li>
+              </ul>
+            </li>
+          </ul>
+          <!-- start profile dropdown -->
+          <div class="custom-dropdown" id="dropdown-profile">
+            <div class="dropdown-scroll-wrapper">
+              <ul>
+                <li><a class="profile-item" href="choose-type-login.html">
+                    <p class="profile-item__title"> 
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M22 2L13.8 10.2" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M13 6.17004V11H17.83" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg><span>تسجيل الدخول </span>
+                    </p></a></li>
+                <li><a class="profile-item" href="choose-type-signUp.html">
+                    <p class="profile-item__title"> 
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                        <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M3.40991 22C3.40991 18.13 7.25991 15 11.9999 15C12.9599 15 13.8899 15.13 14.7599 15.37" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M22 18C22 18.32 21.96 18.63 21.88 18.93C21.79 19.33 21.63 19.72 21.42 20.06C20.73 21.22 19.46 22 18 22C16.97 22 16.04 21.61 15.34 20.97C15.04 20.71 14.78 20.4 14.58 20.06C14.21 19.46 14 18.75 14 18C14 16.92 14.43 15.93 15.13 15.21C15.86 14.46 16.88 14 18 14C19.18 14 20.25 14.51 20.97 15.33C21.61 16.04 22 16.98 22 18Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M19.49 17.98H16.51" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M18 16.52V19.51" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg><span>إنشاء حساب</span>
+                    </p></a></li>
+                <li><a class="profile-item" href="profile.html#editProfile">
+                    <p class="profile-item__title"> 
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                        <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M20.5899 22C20.5899 18.13 16.7399 15 11.9999 15C7.25991 15 3.40991 18.13 3.40991 22" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg><span> الحساب الشخصـى</span>
+                    </p></a></li>
+                <li><a class="profile-item" href="profile.html#wallet">
+                    <p class="profile-item__title"> 
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                        <path d="M18.04 13.55C17.62 13.96 17.38 14.55 17.44 15.18C17.53 16.26 18.52 17.05 19.6 17.05H21.5V18.24C21.5 20.31 19.81 22 17.74 22H6.26C4.19 22 2.5 20.31 2.5 18.24V11.51C2.5 9.44001 4.19 7.75 6.26 7.75H17.74C19.81 7.75 21.5 9.44001 21.5 11.51V12.95H19.48C18.92 12.95 18.41 13.17 18.04 13.55Z" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M2.5 12.4101V7.8401C2.5 6.6501 3.23 5.59006 4.34 5.17006L12.28 2.17006C13.52 1.70006 14.85 2.62009 14.85 3.95009V7.75008" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M22.5588 13.9702V16.0302C22.5588 16.5802 22.1188 17.0302 21.5588 17.0502H19.5988C18.5188 17.0502 17.5288 16.2602 17.4388 15.1802C17.3788 14.5502 17.6188 13.9602 18.0388 13.5502C18.4088 13.1702 18.9188 12.9502 19.4788 12.9502H21.5588C22.1188 12.9702 22.5588 13.4202 22.5588 13.9702Z" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M7 12H14" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg><span> المحفظة</span>
+                    </p></a></li>
+                <li><a class="profile-item" href="profile.html#requests">
+                    <p class="profile-item__title"> 
+                      <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12.37 8.87988H17.62" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M6.38 8.87988L7.13 9.62988L9.38 7.37988" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M12.37 15.8799H17.62" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M6.38 15.8799L7.13 16.6299L9.38 14.3799" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M9 22H15C20 22 22 20 22 15V9C22 4 20 2 15 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22Z" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg><span> الطلبات</span>
+                    </p></a></li>
+                <li><a class="profile-item" href="profile.html#addresses">
+                    <p class="profile-item__title"> 
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                        <path d="M12 13.4299C13.7231 13.4299 15.12 12.0331 15.12 10.3099C15.12 8.58681 13.7231 7.18994 12 7.18994C10.2769 7.18994 8.88 8.58681 8.88 10.3099C8.88 12.0331 10.2769 13.4299 12 13.4299Z" stroke="#292D32" stroke-width="1.5"></path>
+                        <path d="M3.62001 8.49C5.59001 -0.169998 18.42 -0.159997 20.38 8.5C21.53 13.58 18.37 17.88 15.6 20.54C13.59 22.48 10.41 22.48 8.39001 20.54C5.63001 17.88 2.47001 13.57 3.62001 8.49Z" stroke="#292D32" stroke-width="1.5"></path>
+                      </svg><span> العناوين</span>
+                    </p></a></li>
+                <li><a class="profile-item" href="profile.html#creditCards">
+                    <p class="profile-item__title"> 
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                        <path d="M2 8.50488H22" stroke="#363636" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M6 16.5049H8" stroke="#363636" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M10.5 16.5049H14.5" stroke="#363636" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M6.44 3.50488H17.55C21.11 3.50488 22 4.38488 22 7.89488V16.1049C22 19.6149 21.11 20.4949 17.56 20.4949H6.44C2.89 20.5049 2 19.6249 2 16.1149V7.89488C2 4.38488 2.89 3.50488 6.44 3.50488Z" stroke="#363636" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg><span> بطاقات الائتمان</span>
+                    </p></a></li>
+                <li><a class="profile-item" href="profile.html#conversations">
+                    <p class="profile-item__title"> 
+                      <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.98 10.79V14.79C17.98 15.05 17.97 15.3 17.94 15.54C17.71 18.24 16.12 19.58 13.19 19.58H12.79C12.54 19.58 12.3 19.7 12.15 19.9L10.95 21.5C10.42 22.21 9.56 22.21 9.03 21.5L7.82999 19.9C7.69999 19.73 7.41 19.58 7.19 19.58H6.79001C3.60001 19.58 2 18.79 2 14.79V10.79C2 7.86001 3.35001 6.27001 6.04001 6.04001C6.28001 6.01001 6.53001 6 6.79001 6H13.19C16.38 6 17.98 7.60001 17.98 10.79Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M21.98 6.79001V10.79C21.98 13.73 20.63 15.31 17.94 15.54C17.97 15.3 17.98 15.05 17.98 14.79V10.79C17.98 7.60001 16.38 6 13.19 6H6.79004C6.53004 6 6.28004 6.01001 6.04004 6.04001C6.27004 3.35001 7.86004 2 10.79 2H17.19C20.38 2 21.98 3.60001 21.98 6.79001Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M13.4955 13.25H13.5045" stroke="#292D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M9.9955 13.25H10.0045" stroke="#292D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M6.4955 13.25H6.5045" stroke="#292D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg><span> المحادثات</span>
+                    </p></a></li>
+                <li><a class="profile-item" href="profile.html#horses">
+                    <p class="profile-item__title"> 
+                      <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15.6394 6.99243H16.0273" stroke="#292D32" stroke-width="1.6039" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M8.93506 4.96115C10.3506 3.84463 12.1225 3.21712 13.9738 3.21712C13.974 3.02414 13.9947 2.82825 14.0375 2.63198C14.3607 1.15068 15.8235 0.211775 17.3048 0.534931L16.6102 3.41493L18.1994 4.76695C19.0288 5.4726 19.5068 6.50671 19.5068 7.59571L23.0775 11.1803C23.7133 11.8186 23.6761 12.8619 22.9963 13.4532L21.9724 14.3439C21.3554 14.8806 20.4284 14.8484 19.8501 14.2702L18.7923 13.2123L16.5786 12.0581C16.023 12.4889 15.3254 12.7453 14.568 12.7453C12.7542 12.7453 11.2839 11.2749 11.2839 9.46115" stroke="#292D32" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M0.46875 11.3533L1.70569 10.8676C3.34233 10.2251 4.82555 9.26771 6.07317 8.05824" stroke="#292D32" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M12.4816 12.0955L12.0448 12.7277C11.1718 13.9913 10.5931 15.4344 10.351 16.9509C10.0855 18.6151 9.41486 20.1883 8.39828 21.5323L6.94141 23.5291" stroke="#292D32" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M0.46875 7.59839C2.0152 6.74179 3.97875 6.01181 5.67952 5.52169H3.62152C4.0162 5.18676 4.40372 4.83023 4.77103 4.46283M4.77103 4.46283C4.76545 4.4684 4.77656 4.4573 4.77103 4.46283ZM4.77103 4.46283C5.65505 3.58214 6.76805 2.93695 7.97048 2.5904L10.2177 1.94283H8.53819C10.4912 1.1264 12.6608 0.833342 14.8211 1.14065" stroke="#292D32" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M17.3921 4.05253C18.6339 4.0972 19.7272 3.2407 19.9812 2.02434L20.055 1.67105C19.4617 2.14795 18.6559 2.26392 17.9522 1.97372L17.0479 1.60078" stroke="#292D32" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M22.3043 13.9072L21.6807 13.2836" stroke="#292D32" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M21.3865 9.48252L18.2581 13.0193" stroke="#292D32" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M18.2581 13.1323V13.5195" stroke="#292D32" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M1.63794 10.8942C5.53663 15.9187 12.7228 17.1101 18.0569 13.4868" stroke="#292D32" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg><span> الاحصنه</span>
+                    </p></a></li>
+              </ul>
+            </div>
+          </div>
+          <!-- end profile dropdown -->
+          <!-- start profile dropdown -->
+          <div class="custom-dropdown" id="dropdown-notification">
+            <div class="dropdown-notification__head">
+              <h3>الاشعارات</h3>
+            </div>
+            <div class="dropdown-notification__body"><a class="notification-item" href="#">
+                <div class="notification-item__icon">
+                  <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.02 2.90991C8.70997 2.90991 6.01997 5.59991 6.01997 8.90991V11.7999C6.01997 12.4099 5.75997 13.3399 5.44997 13.8599L4.29997 15.7699C3.58997 16.9499 4.07997 18.2599 5.37997 18.6999C9.68997 20.1399 14.34 20.1399 18.65 18.6999C19.86 18.2999 20.39 16.8699 19.73 15.7699L18.58 13.8599C18.28 13.3399 18.02 12.4099 18.02 11.7999V8.90991C18.02 5.60991 15.32 2.90991 12.02 2.90991Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"></path>
+                    <path d="M13.87 3.19994C13.56 3.10994 13.24 3.03994 12.91 2.99994C11.95 2.87994 11.03 2.94994 10.17 3.19994C10.46 2.45994 11.18 1.93994 12.02 1.93994C12.86 1.93994 13.58 2.45994 13.87 3.19994Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M15.02 19.0601C15.02 20.7101 13.67 22.0601 12.02 22.0601C11.2 22.0601 10.44 21.7201 9.90002 21.1801C9.36002 20.6401 9.02002 19.8801 9.02002 19.0601" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10"></path>
+                  </svg>
+                </div>
+                <div class="notification-item__content">
+                  <div class="text">
+                    <p>لديكم اشعار من <span>(اسم مرسل الاشعار) </span> لديه مميزات كثيره  يسللبيسلبشسلب</p>
+                  </div>
+                </div></a><a class="notification-item" href="#">
+                <div class="notification-item__icon">
+                  <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.02 2.90991C8.70997 2.90991 6.01997 5.59991 6.01997 8.90991V11.7999C6.01997 12.4099 5.75997 13.3399 5.44997 13.8599L4.29997 15.7699C3.58997 16.9499 4.07997 18.2599 5.37997 18.6999C9.68997 20.1399 14.34 20.1399 18.65 18.6999C19.86 18.2999 20.39 16.8699 19.73 15.7699L18.58 13.8599C18.28 13.3399 18.02 12.4099 18.02 11.7999V8.90991C18.02 5.60991 15.32 2.90991 12.02 2.90991Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"></path>
+                    <path d="M13.87 3.19994C13.56 3.10994 13.24 3.03994 12.91 2.99994C11.95 2.87994 11.03 2.94994 10.17 3.19994C10.46 2.45994 11.18 1.93994 12.02 1.93994C12.86 1.93994 13.58 2.45994 13.87 3.19994Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M15.02 19.0601C15.02 20.7101 13.67 22.0601 12.02 22.0601C11.2 22.0601 10.44 21.7201 9.90002 21.1801C9.36002 20.6401 9.02002 19.8801 9.02002 19.0601" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10"></path>
+                  </svg>
+                </div>
+                <div class="notification-item__content">
+                  <div class="text">
+                    <p>لديكم اشعار من <span>(اسم مرسل الاشعار) </span> لديه مميزات كثيره  يسللبيسلبشسلب</p>
+                  </div>
+                </div></a><a class="notification-item" href="#">
+                <div class="notification-item__icon">
+                  <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.02 2.90991C8.70997 2.90991 6.01997 5.59991 6.01997 8.90991V11.7999C6.01997 12.4099 5.75997 13.3399 5.44997 13.8599L4.29997 15.7699C3.58997 16.9499 4.07997 18.2599 5.37997 18.6999C9.68997 20.1399 14.34 20.1399 18.65 18.6999C19.86 18.2999 20.39 16.8699 19.73 15.7699L18.58 13.8599C18.28 13.3399 18.02 12.4099 18.02 11.7999V8.90991C18.02 5.60991 15.32 2.90991 12.02 2.90991Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"></path>
+                    <path d="M13.87 3.19994C13.56 3.10994 13.24 3.03994 12.91 2.99994C11.95 2.87994 11.03 2.94994 10.17 3.19994C10.46 2.45994 11.18 1.93994 12.02 1.93994C12.86 1.93994 13.58 2.45994 13.87 3.19994Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M15.02 19.0601C15.02 20.7101 13.67 22.0601 12.02 22.0601C11.2 22.0601 10.44 21.7201 9.90002 21.1801C9.36002 20.6401 9.02002 19.8801 9.02002 19.0601" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10"></path>
+                  </svg>
+                </div>
+                <div class="notification-item__content">
+                  <div class="text">
+                    <p>لديكم اشعار من <span>(اسم مرسل الاشعار) </span> لديه مميزات كثيره  يسللبيسلبشسلب</p>
+                  </div>
+                </div></a><a class="notification-item" href="#">
+                <div class="notification-item__icon">
+                  <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.02 2.90991C8.70997 2.90991 6.01997 5.59991 6.01997 8.90991V11.7999C6.01997 12.4099 5.75997 13.3399 5.44997 13.8599L4.29997 15.7699C3.58997 16.9499 4.07997 18.2599 5.37997 18.6999C9.68997 20.1399 14.34 20.1399 18.65 18.6999C19.86 18.2999 20.39 16.8699 19.73 15.7699L18.58 13.8599C18.28 13.3399 18.02 12.4099 18.02 11.7999V8.90991C18.02 5.60991 15.32 2.90991 12.02 2.90991Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"></path>
+                    <path d="M13.87 3.19994C13.56 3.10994 13.24 3.03994 12.91 2.99994C11.95 2.87994 11.03 2.94994 10.17 3.19994C10.46 2.45994 11.18 1.93994 12.02 1.93994C12.86 1.93994 13.58 2.45994 13.87 3.19994Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M15.02 19.0601C15.02 20.7101 13.67 22.0601 12.02 22.0601C11.2 22.0601 10.44 21.7201 9.90002 21.1801C9.36002 20.6401 9.02002 19.8801 9.02002 19.0601" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10"></path>
+                  </svg>
+                </div>
+                <div class="notification-item__content">
+                  <div class="text">
+                    <p>لديكم اشعار من <span>(اسم مرسل الاشعار) </span> لديه مميزات كثيره  يسللبيسلبشسلب</p>
+                  </div>
+                </div></a><a class="notification-item" href="#">
+                <div class="notification-item__icon">
+                  <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.02 2.90991C8.70997 2.90991 6.01997 5.59991 6.01997 8.90991V11.7999C6.01997 12.4099 5.75997 13.3399 5.44997 13.8599L4.29997 15.7699C3.58997 16.9499 4.07997 18.2599 5.37997 18.6999C9.68997 20.1399 14.34 20.1399 18.65 18.6999C19.86 18.2999 20.39 16.8699 19.73 15.7699L18.58 13.8599C18.28 13.3399 18.02 12.4099 18.02 11.7999V8.90991C18.02 5.60991 15.32 2.90991 12.02 2.90991Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"></path>
+                    <path d="M13.87 3.19994C13.56 3.10994 13.24 3.03994 12.91 2.99994C11.95 2.87994 11.03 2.94994 10.17 3.19994C10.46 2.45994 11.18 1.93994 12.02 1.93994C12.86 1.93994 13.58 2.45994 13.87 3.19994Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M15.02 19.0601C15.02 20.7101 13.67 22.0601 12.02 22.0601C11.2 22.0601 10.44 21.7201 9.90002 21.1801C9.36002 20.6401 9.02002 19.8801 9.02002 19.0601" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10"></path>
+                  </svg>
+                </div>
+                <div class="notification-item__content">
+                  <div class="text">
+                    <p>لديكم اشعار من <span>(اسم مرسل الاشعار) </span> لديه مميزات كثيره  يسللبيسلبشسلب</p>
+                  </div>
+                </div></a><a class="notification-item" href="#">
+                <div class="notification-item__icon">
+                  <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.02 2.90991C8.70997 2.90991 6.01997 5.59991 6.01997 8.90991V11.7999C6.01997 12.4099 5.75997 13.3399 5.44997 13.8599L4.29997 15.7699C3.58997 16.9499 4.07997 18.2599 5.37997 18.6999C9.68997 20.1399 14.34 20.1399 18.65 18.6999C19.86 18.2999 20.39 16.8699 19.73 15.7699L18.58 13.8599C18.28 13.3399 18.02 12.4099 18.02 11.7999V8.90991C18.02 5.60991 15.32 2.90991 12.02 2.90991Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"></path>
+                    <path d="M13.87 3.19994C13.56 3.10994 13.24 3.03994 12.91 2.99994C11.95 2.87994 11.03 2.94994 10.17 3.19994C10.46 2.45994 11.18 1.93994 12.02 1.93994C12.86 1.93994 13.58 2.45994 13.87 3.19994Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M15.02 19.0601C15.02 20.7101 13.67 22.0601 12.02 22.0601C11.2 22.0601 10.44 21.7201 9.90002 21.1801C9.36002 20.6401 9.02002 19.8801 9.02002 19.0601" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10"></path>
+                  </svg>
+                </div>
+                <div class="notification-item__content">
+                  <div class="text">
+                    <p>لديكم اشعار من <span>(اسم مرسل الاشعار) </span> لديه مميزات كثيره  يسللبيسلبشسلب</p>
+                  </div>
+                </div></a><a class="notification-item" href="#">
+                <div class="notification-item__icon">
+                  <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.02 2.90991C8.70997 2.90991 6.01997 5.59991 6.01997 8.90991V11.7999C6.01997 12.4099 5.75997 13.3399 5.44997 13.8599L4.29997 15.7699C3.58997 16.9499 4.07997 18.2599 5.37997 18.6999C9.68997 20.1399 14.34 20.1399 18.65 18.6999C19.86 18.2999 20.39 16.8699 19.73 15.7699L18.58 13.8599C18.28 13.3399 18.02 12.4099 18.02 11.7999V8.90991C18.02 5.60991 15.32 2.90991 12.02 2.90991Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"></path>
+                    <path d="M13.87 3.19994C13.56 3.10994 13.24 3.03994 12.91 2.99994C11.95 2.87994 11.03 2.94994 10.17 3.19994C10.46 2.45994 11.18 1.93994 12.02 1.93994C12.86 1.93994 13.58 2.45994 13.87 3.19994Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M15.02 19.0601C15.02 20.7101 13.67 22.0601 12.02 22.0601C11.2 22.0601 10.44 21.7201 9.90002 21.1801C9.36002 20.6401 9.02002 19.8801 9.02002 19.0601" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10"></path>
+                  </svg>
+                </div>
+                <div class="notification-item__content">
+                  <div class="text">
+                    <p>لديكم اشعار من <span>(اسم مرسل الاشعار) </span> لديه مميزات كثيره  يسللبيسلبشسلب</p>
+                  </div>
+                </div></a><a class="notification-item" href="#">
+                <div class="notification-item__icon">
+                  <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.02 2.90991C8.70997 2.90991 6.01997 5.59991 6.01997 8.90991V11.7999C6.01997 12.4099 5.75997 13.3399 5.44997 13.8599L4.29997 15.7699C3.58997 16.9499 4.07997 18.2599 5.37997 18.6999C9.68997 20.1399 14.34 20.1399 18.65 18.6999C19.86 18.2999 20.39 16.8699 19.73 15.7699L18.58 13.8599C18.28 13.3399 18.02 12.4099 18.02 11.7999V8.90991C18.02 5.60991 15.32 2.90991 12.02 2.90991Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"></path>
+                    <path d="M13.87 3.19994C13.56 3.10994 13.24 3.03994 12.91 2.99994C11.95 2.87994 11.03 2.94994 10.17 3.19994C10.46 2.45994 11.18 1.93994 12.02 1.93994C12.86 1.93994 13.58 2.45994 13.87 3.19994Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M15.02 19.0601C15.02 20.7101 13.67 22.0601 12.02 22.0601C11.2 22.0601 10.44 21.7201 9.90002 21.1801C9.36002 20.6401 9.02002 19.8801 9.02002 19.0601" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10"></path>
+                  </svg>
+                </div>
+                <div class="notification-item__content">
+                  <div class="text">
+                    <p>لديكم اشعار من <span>(اسم مرسل الاشعار) </span> لديه مميزات كثيره  يسللبيسلبشسلب</p>
+                  </div>
+                </div></a><a class="notification-item" href="#">
+                <div class="notification-item__icon">
+                  <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.02 2.90991C8.70997 2.90991 6.01997 5.59991 6.01997 8.90991V11.7999C6.01997 12.4099 5.75997 13.3399 5.44997 13.8599L4.29997 15.7699C3.58997 16.9499 4.07997 18.2599 5.37997 18.6999C9.68997 20.1399 14.34 20.1399 18.65 18.6999C19.86 18.2999 20.39 16.8699 19.73 15.7699L18.58 13.8599C18.28 13.3399 18.02 12.4099 18.02 11.7999V8.90991C18.02 5.60991 15.32 2.90991 12.02 2.90991Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"></path>
+                    <path d="M13.87 3.19994C13.56 3.10994 13.24 3.03994 12.91 2.99994C11.95 2.87994 11.03 2.94994 10.17 3.19994C10.46 2.45994 11.18 1.93994 12.02 1.93994C12.86 1.93994 13.58 2.45994 13.87 3.19994Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M15.02 19.0601C15.02 20.7101 13.67 22.0601 12.02 22.0601C11.2 22.0601 10.44 21.7201 9.90002 21.1801C9.36002 20.6401 9.02002 19.8801 9.02002 19.0601" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10"></path>
+                  </svg>
+                </div>
+                <div class="notification-item__content">
+                  <div class="text">
+                    <p>لديكم اشعار من <span>(اسم مرسل الاشعار) </span> لديه مميزات كثيره  يسللبيسلبشسلب</p>
+                  </div>
+                </div></a>
+            </div>
+            <!-- when notification is empty remove d-none -->
+            <div class="dropdown-notification__empty d-none"><i class="bi bi-bell-slash"></i>
+              <h3>لا يوجد اشعارات</h3>
+            </div>
+            <div class="dropdown-notification__footer"><a class="main-button main-primary fill" href="notifications.html">عرض جميع الاشعارات </a></div>
+          </div>
+          <!-- end profile dropdown -->
+          <!-- start search dropdown -->
+          <div class="dropdown-search custom-dropdown" id="dropdown-search">
+            <form action="#">
+              <div class="form-group">
+                <input class="form-control" type="search" placeholder="بحث"><i class="bi bi-search"></i>
+              </div>
+            </form>
+            <div class="dropdown-search" id="dropdown-searchResult">
+              <div class="dropdown-search__product">
+                <p>خدمات</p>
+                <ul> 
+                  <li> <a class="product" href="#">
+                      <div class="product__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                      <div class="product__info">
+                        <h4 class="product__info__name">أسم الخدمة أسم الخدمة </h4>
+                        <h3 class="product__info__price"> 480.00 ريال سعودي <span> 500.00 ريال سعودي </span></h3>
+                      </div></a></li>
+                  <li> <a class="product" href="#">
+                      <div class="product__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                      <div class="product__info">
+                        <h4 class="product__info__name">أسم الخدمة أسم الخدمة </h4>
+                        <h3 class="product__info__price"> 480.00 ريال سعودي <span> 500.00 ريال سعودي </span></h3>
+                      </div></a></li>
+                </ul>
+              </div>
+              <div class="dropdown-search__product">
+                <p>منتجات</p>
+                <ul> 
+                  <li> <a class="product" href="#">
+                      <div class="product__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                      <div class="product__info">
+                        <h4 class="product__info__name">أسم المنتج أسم المنتج </h4>
+                        <h3 class="product__info__price"> 480.00 ريال سعودي <span> 500.00 ريال سعودي </span></h3>
+                      </div></a></li>
+                  <li> <a class="product" href="#">
+                      <div class="product__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                      <div class="product__info">
+                        <h4 class="product__info__name">أسم المنتج أسم المنتج </h4>
+                        <h3 class="product__info__price"> 480.00 ريال سعودي <span> 500.00 ريال سعودي </span></h3>
+                      </div></a></li>
+                </ul>
+              </div>
+              <div class="dropdown-search__brands">
+                <p>مقدمى الخدمات</p>
+                <ul> 
+                  <li> <a class="product" href="#">
+                      <div class="product__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                      <div class="product__info">
+                        <h4 class="product__info__name">أسم المحل او البراند</h4>
+                        <h3 class="product__info__address">عنوان المحل او البراند </h3>
+                      </div></a></li>
+                  <li> <a class="product" href="#">
+                      <div class="product__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                      <div class="product__info">
+                        <h4 class="product__info__name">أسم المحل او البراند</h4>
+                        <h3 class="product__info__address">عنوان المحل او البراند </h3>
+                      </div></a></li>
+                </ul>
+              </div>
+              <div class="dropdown-search__blogs">
+                <p>الاخبار</p>
+                <ul> 
+                  <li> <a class="product" href="#">
+                      <div class="product__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                      <div class="product__info">
+                        <h4 class="product__info__name">أسم الخبر او الخبر</h4>
+                        <h3 class="product__info__address">هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النص العربى، حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى إضافة إلى زيادة عدد الحروف هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النصالتى يولدها التطبيق.</h3>
+                      </div></a></li>
+                  <li> <a class="product" href="#">
+                      <div class="product__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                      <div class="product__info">
+                        <h4 class="product__info__name">أسم الخبر او الخبر</h4>
+                        <h3 class="product__info__address">هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النص العربى، حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى إضافة إلى زيادة عدد الحروف هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النصالتى يولدها التطبيق.</h3>
+                      </div></a></li>
+                  <li> <a class="product" href="#">
+                      <div class="product__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                      <div class="product__info">
+                        <h4 class="product__info__name">أسم الخبر او الخبر</h4>
+                        <h3 class="product__info__address">هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النص العربى، حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى إضافة إلى زيادة عدد الحروف هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النصالتى يولدها التطبيق.</h3>
+                      </div></a></li>
+                </ul>
+              </div>
+              <div class="dropdown-search__empty d-none"><i class="bi bi-emoji-frown"></i>
+                <h3>عذرا، لم يتم العثور على شيء</h3>
+              </div>
+            </div>
+          </div>
+          <!-- end search dropdown -->
+        </div>
+      </div>
+    </div>
+    <!-- end top navbar-->
+    <!-- header start-->
+    <header class="sticky-header" id="header">
+      <!-- navbar start-->
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <div class="nav-mob"><a class="navbar-brand" href="index.html"><img class="logo img-fluid" src="./images/logo/logo.webp" alt="logo" title="logo"></a>
+            <button class="navbar-toggler shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                <path d="M3 4.5H21" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M3 9.5H21" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M3 14.5H21" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M3 19.5H21" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="offcanvas-lg offcanvas-start side-nav-bar" id="navbarSupportedContent">
+            <div class="offcanvas-header"><a class="navbar-brand" href="index.html"><img class="img-fluid" src="./images/logo/logo.webp" alt="logo" title="logo"></a>
+              <button class="btn-close" type="button" data-bs-dismiss="offcanvas" data-bs-target="#navbarSupportedContent" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body"><a class="navbar-brand d-none d-lg-block" href="index.html"><img class="logo img-fluid" src="./images/logo/logo.webp" alt="logo" title="logo"></a>
+              <ul class="navbar-nav mb-lg-0 nav-mobile">
+                <li class="nav-item"><a class="nav-link " href="index.html">الرئيسية</a></li>
+                <li class="nav-item"><a class="nav-link custom-toggler " data-target="#dropdown-services" href="javascript:void(0)">الخدمات <i class="bi bi-chevron-down"></i></a>
+                  <!-- start services dropdown -->
+                  <div class="custom-dropdown has-children" id="dropdown-services">
+                    <div class="dropdown-scroll-wrapper">
+                      <ul>
+                        <li><a class="products-item " href="horses-reviews.html">
+                            <p class="products-item__title"> <span>استعراضات الخيل  </span></p></a></li>
+                        <li class="children-parent"><a class="products-item custom-toggler " data-target="#dropdown-service1" href="javascript:void(0)">
+                            <p class="products-item__title"> <span>صالون العناية بالخيل</span><i class="bi bi-chevron-left"></i></p></a>
+                          <ul class="custom-dropdown" id="dropdown-service1">
+                            <li><a class="products-item " href="care-grooming.html">
+                                <p class="products-item__title"> <span>العناية والترويش</span></p></a></li>
+                            <li><a class="products-item " href="shaving.html">
+                                <p class="products-item__title"> <span>الحلاقه</span></p></a></li>
+                            <li><a class="products-item " href="hair-braiding.html">
+                                <p class="products-item__title"> <span>تظفير الشعر</span></p></a></li>
+                            <li><a class="products-item " href="horse-accessories.html">
+                                <p class="products-item__title"> <span>اكسسوارات الخيل</span></p></a></li>
+                            <li><a class="products-item " href="cosmetic-services.html">
+                                <p class="products-item__title"> <span>الخدمات التجميلية</span></p></a></li>
+                          </ul>
+                        </li>
+                        <li class="children-parent"><a class="products-item custom-toggler " data-target="#dropdown-service2" href="javascript:void(0)">
+                            <p class="products-item__title"> <span>خدمات التصوير</span><i class="bi bi-chevron-left"></i></p></a>
+                          <ul class="custom-dropdown" id="dropdown-service2">
+                            <li><a class="products-item " href="classical-photography.html">
+                                <p class="products-item__title"> <span>التصوير الكالسيكي</span></p></a></li>
+                            <li><a class="products-item " href="photography-demand.html">
+                                <p class="products-item__title"> <span>التصوير حسب الطلب</span></p></a></li>
+                            <li><a class="products-item " href="horse-photography.html">
+                                <p class="products-item__title"> <span>خدمات تصوير الخيل</span></p></a></li>
+                            <li><a class="products-item " href="event-photography.html">
+                                <p class="products-item__title"> <span>تصوير الفعاليات</span></p></a></li>
+                            <li><a class="products-item " href="photographing-championships.html">
+                                <p class="products-item__title"> <span>تصوير البطولات</span></p></a></li>
+                            <li><a class="products-item " href="video-photography.html">
+                                <p class="products-item__title"> <span>خدمات التصوير للفيديوهات للأفراد أو الفعاليات أو الأفلام</span></p></a></li>
+                          </ul>
+                        </li>
+                        <li class="children-parent"><a class="products-item custom-toggler " data-target="#dropdown-service3" href="javascript:void(0)">
+                            <p class="products-item__title"> <span>خدمات نقل الخيل</span><i class="bi bi-chevron-left"></i></p></a>
+                          <ul class="custom-dropdown" id="dropdown-service3">
+                            <li><a class="products-item " href="horse-transport.html">
+                                <p class="products-item__title"> <span>خدمه نقل الخيل</span></p></a></li>
+                            <li><a class="products-item " href="travel-accommodation.html">
+                                <p class="products-item__title"> <span>خدمات السفر و الاقامة</span></p></a></li>
+                          </ul>
+                        </li>
+                        <li><a class="products-item " href="event-organization.html">
+                            <p class="products-item__title"> <span>خدمة تنظيم االفعاليات</span></p></a></li>
+                        <li class="children-parent"><a class="products-item custom-toggler " data-target="#dropdown-service4" href="javascript:void(0)">
+                            <p class="products-item__title"> <span>الخدمات التعليمية</span><i class="bi bi-chevron-left"></i></p></a>
+                          <ul class="custom-dropdown" id="dropdown-service4">
+                            <li><a class="products-item " href="VR-classes.html">
+                                <p class="products-item__title"> <span>كلاسات الڤي آر</span></p></a></li>
+                            <li><a class="products-item " href="advanced-training-courses.html">
+                                <p class="products-item__title"> <span>دورات تدريب متقدمة</span></p></a></li>
+                            <li><a class="products-item " href="private-trainers.html">
+                                <p class="products-item__title"> <span>الحجز مع مدربين خاصين</span></p></a></li>
+                            <li><a class="products-item " href="equestrian-exercise-videos.html">
+                                <p class="products-item__title"> <span>فيديوهات تمارين للفارس</span></p></a></li>
+                            <li><a class="products-item " href="horse-exercise-videos.html">
+                                <p class="products-item__title"> <span>فيديوهات تمارين للخيل</span></p></a></li>
+                            <li><a class="products-item " href="horse-simulation.html">
+                                <p class="products-item__title"> <span>الحصان اللأ لكتروني ( المحاكاة )</span></p></a></li>
+                            <li><a class="products-item " href="rider-exercises.html">
+                                <p class="products-item__title"> <span>تدريبات الفارس</span></p></a></li>
+                            <li><a class="products-item " href="advanced-training-programs.html">
+                                <p class="products-item__title"> <span>عيادات التدريب المتقدمة</span></p></a></li>
+                            <li><a class="products-item " href="advanced-riding-programs.html">
+                                <p class="products-item__title"> <span>دورات تدريبية</span></p></a></li>
+                          </ul>
+                        </li>
+                        <li><a class="products-item " href="e-horse-profile.html">
+                            <p class="products-item__title"> <span>خدمة الملف الالكتروني للخيل</span></p></a></li>
+                        <li><a class="products-item " href="security-camera.html">
+                            <p class="products-item__title"> <span>خدمة كاميرات الأسطبل</span></p></a></li>
+                        <li class="children-parent"><a class="products-item custom-toggler " data-target="#dropdown-service5" href="javascript:void(0)">
+                            <p class="products-item__title"> <span>الخدمات للفارس</span><i class="bi bi-chevron-left"></i></p></a>
+                          <ul class="custom-dropdown" id="dropdown-service5">
+                            <li><a class="products-item " href="preparing-knights.html">
+                                <p class="products-item__title"> <span>تجهيز الفرسان للبطولات</span></p></a></li>
+                            <li><a class="products-item " href="horse-training.html">
+                                <p class="products-item__title"> <span>ترويض الخيل</span></p></a></li>
+                            <li><a class="products-item " href="consultations-horse-trainers.html">
+                                <p class="products-item__title"> <span>استشارات مع مروض الخيول</span></p></a></li>
+                            <li><a class="products-item " href="book-trainer-license.html">
+                                <p class="products-item__title"> <span>الحجز مع مدرب معتمد لأصدار الرخصة</span></p></a></li>
+                            <li><a class="products-item " href="bringing-licenses.html">
+                                <p class="products-item__title"> <span>إحضار الرخص من الرياض</span></p></a></li>
+                            <li><a class="products-item " href="feeding-plans-riders.html">
+                                <p class="products-item__title"> <span>خطط التغذية للفرسان</span></p></a></li>
+                            <li><a class="products-item " href="feeding-plans-horses.html">
+                                <p class="products-item__title"> <span>خطط التغذية للخيل</span></p></a></li>
+                            <li><a class="products-item " href="behavior-modification-therapy.html">
+                                <p class="products-item__title"> <span>تعديل السلوك والعلاج</span></p></a></li>
+                            <li><a class="products-item " href="mental-training-riders.html">
+                                <p class="products-item__title"> <span>التدريب الذهني للفرسان</span></p></a></li>
+                          </ul>
+                        </li>
+                        <li><a class="products-item " href="insurance.html">
+                            <p class="products-item__title"> <span>خدمة تأمين الخيول</span></p></a></li>
+                        <li><a class="products-item " href="horse-vaccination.html">
+                            <p class="products-item__title"> <span>خدمة تلقيح الخيل</span></p></a></li>
+                        <li><a class="products-item " href="sale-horses.html">
+                            <p class="products-item__title"> <span>خدمة بيع الخيل</span></p></a></li>
+                        <li><a class="products-item " href="rent-horses.html">
+                            <p class="products-item__title"> <span>خدمة تأجير الخيول للمسابقات</span></p></a></li>
+                        <li class="children-parent"><a class="products-item custom-toggler " data-target="#dropdown-service6" href="javascript:void(0)">
+                            <p class="products-item__title"> <span>الخدمات الطبية</span><i class="bi bi-chevron-left"></i></p></a>
+                          <ul class="custom-dropdown" id="dropdown-service6">
+                            <li><a class="products-item " href="veterinarian.html">
+                                <p class="products-item__title"> <span>خدمة الطبيب البيطري</span></p></a></li>
+                            <li><a class="products-item " href="vaccine.html">
+                                <p class="products-item__title"> <span> خدمة اللقاح </span></p></a></li>
+                            <li><a class="products-item " href="dental-care.html">
+                                <p class="products-item__title"> <span>خدمة العناية بالاسنان</span></p></a></li>
+                            <li><a class="products-item " href="physical-therapy.html">
+                                <p class="products-item__title"> <span>العلاج الطبيعي</span></p></a></li>
+                            <li><a class="products-item " href="hoof-care.html">
+                                <p class="products-item__title"> <span>العناية بحوافر الخيل</span></p></a></li>
+                            <li><a class="products-item " href="horse-massage-therapy.html">
+                                <p class="products-item__title"> <span>العلاج بالتدليك للخيول</span></p></a></li>
+                            <li><a class="products-item " href="DNA.html">
+                                <p class="products-item__title"> <span>تحليل DNA للحصان</span></p></a></li>
+                            <li><a class="products-item " href="emotional-therapy.html">
+                                <p class="products-item__title"> <span>العلاج العاطفى</span></p></a></li>
+                            <li><a class="products-item " href="vaccinations.html">
+                                <p class="products-item__title"> <span>التطعيمات</span></p></a></li>
+                            <li><a class="products-item " href="acupuncture-horses.html">
+                                <p class="products-item__title"> <span>الوخز بالأبر للخيول</span></p></a></li>
+                            <li><a class="products-item " href="osteopathic-treatment.html">
+                                <p class="products-item__title"> <span>العلاج بالتقويم العظمي</span></p></a></li>
+                          </ul>
+                        </li>
+                        <li class="children-parent"><a class="products-item custom-toggler " data-target="#dropdown-service7" href="javascript:void(0)">
+                            <p class="products-item__title"> <span>خدمات إعادة التأهيل</span><i class="bi bi-chevron-left"></i></p></a>
+                          <ul class="custom-dropdown" id="dropdown-service7">
+                            <li><a class="products-item " href="healing-programs.html">
+                                <p class="products-item__title"> <span>خدمة إعادة التأهيل</span></p></a></li>
+                            <li><a class="products-item " href="post-operative-care.html">
+                                <p class="products-item__title"> <span>رعاية ما بعد الجراحة </span></p></a></li>
+                          </ul>
+                        </li>
+                        <li class="children-parent"><a class="products-item custom-toggler " data-target="#dropdown-service8" href="javascript:void(0)">
+                            <p class="products-item__title"> <span>الخدمات عامه</span><i class="bi bi-chevron-left"></i></p></a>
+                          <ul class="custom-dropdown" id="dropdown-service8">
+                            <li><a class="products-item " href="birthday-party.html">
+                                <p class="products-item__title"> <span>خدمة حفلات عيد ميلاد الخيل والمناسبات الخاصة</span></p></a></li>
+                          </ul>
+                        </li>
+                        <li><a class="products-item " href="horse-breeding-consultations.html">
+                            <p class="products-item__title"> <span>استشارات متخصصة في تربية الخيول</span></p></a></li>
+                        <li class="children-parent"><a class="products-item custom-toggler " data-target="#dropdown-service10" href="javascript:void(0)">
+                            <p class="products-item__title"> <span>رحلات</span><i class="bi bi-chevron-left"></i></p></a>
+                          <ul class="custom-dropdown" id="dropdown-service10">
+                            <li><a class="products-item " href="medical-trips.html">
+                                <p class="products-item__title"> <span>رحلات استشفاء للخيول والفرسان</span></p></a></li>
+                            <li><a class="products-item " href="horse-riding-trips.html">
+                                <p class="products-item__title"> <span>رحلات ركوب الخيل</span></p></a></li>
+                            <li><a class="products-item " href="trips-under-stars.html">
+                                <p class="products-item__title"> <span>رحلات تحت النجوم</span></p></a></li>
+                            <li><a class="products-item " href="tourist-horse-riding.html"> 
+                                <p class="products-item__title"> <span>ركوب الخيل السياحى</span></p></a></li>
+                          </ul>
+                        </li>
+                        <li><a class="products-item " href="adoption-rescue.html">
+                            <p class="products-item__title"> <span>خدمة التبنى و الانقاذ</span></p></a></li>
+                        <li class="children-parent"><a class="products-item custom-toggler " data-target="#dropdown-service9" href="javascript:void(0)">
+                            <p class="products-item__title"> <span>استئجار مروض او مدرب</span><i class="bi bi-chevron-left"></i></p></a>
+                          <ul class="custom-dropdown" id="dropdown-service9">
+                            <li><a class="products-item " href="hire-coach.html">
+                                <p class="products-item__title"> <span>استئجار مدرب</span></p></a></li>
+                            <li><a class="products-item " href="hire-trainer.html">
+                                <p class="products-item__title"> <span>استئجار مروض </span></p></a></li>
+                          </ul>
+                        </li>
+                        <li><a class="products-item " href="volunteering.html">
+                            <p class="products-item__title"> <span>خدمة التطوع</span></p></a></li>
+                        <li><a class="products-item " href="equipment-restoration.html">
+                            <p class="products-item__title"> <span>ترميم العدة للفارس و الخيل</span></p></a></li>
+                        <li class="children-parent"><a class="products-item custom-toggler " data-target="#dropdown-service11" href="javascript:void(0)">
+                            <p class="products-item__title"> <span>خدمات المزادات</span><i class="bi bi-chevron-left"></i></p></a>
+                          <ul class="custom-dropdown" id="dropdown-service11">
+                            <li><a class="products-item " href="book-auction.html">
+                                <p class="products-item__title"> <span> حجزالمزاد </span></p></a></li>
+                            <li><a class="products-item " href="organizing-auction.html">
+                                <p class="products-item__title"> <span>تنطيم مزاد</span></p></a></li>
+                          </ul>
+                        </li>
+                        <li class="children-parent"><a class="products-item custom-toggler " data-target="#dropdown-service12" href="javascript:void(0)">
+                            <p class="products-item__title"> <span>دورات تدريبية</span><i class="bi bi-chevron-left"></i></p></a>
+                          <ul class="custom-dropdown" id="dropdown-service12">
+                            <li><a class="products-item " href="custom-saddles.html">
+                                <p class="products-item__title"> <span>تخصيص السروج</span></p></a></li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <!-- end services dropdown -->
+                  <li class="nav-item"><a class="nav-link " href="stores.html">المتاجر </a></li>
+                  <li><a class="nav-link " href="stables.html">الأسطبل</a></li>
+                  <li class="nav-item"><a class="nav-link custom-toggler " data-target="#dropdown-information-about" href="javascript:void(0)">معلومات عن <i class="bi bi-chevron-down"></i></a>
+                    <!-- start Information about dropdown -->
+                    <div class="custom-dropdown has-children" id="dropdown-information-about">
+                      <div class="dropdown-scroll-wrapper">
+                        <ul>
+                          <li><a class="products-item " href="our-horses-our-responsibility.html">
+                              <p class="products-item__title"> <span>خيولنا مسؤوليتنا</span></p></a></li>
+                          <li><a class="products-item " href="our-knights.html">
+                              <p class="products-item__title"> <span>فرساننا</span></p></a></li>
+                          <li><a class="products-item " href="sponsors.html">
+                              <p class="products-item__title"> <span>الرعاة</span></p></a></li>
+                          <li><a class="products-item " href="people-with-special-needs.html">
+                              <p class="products-item__title"> <span>ذوى الاحتياجات</span></p></a></li>
+                          <li><a class="products-item " href="digital-services.html">
+                              <p class="products-item__title"> <span>الخدمات الرقمية</span></p></a></li>
+                          <li><a class="products-item " href="safety.html">
+                              <p class="products-item__title"> <span>معايير السلامة </span></p></a></li>
+                          <li class="children-parent"><a class="products-item custom-toggler " data-target="#dropdown-equestrian-sports" href="javascript:void(0)">
+                              <p class="products-item__title"> <span>نظرة عامة على رياضات الفروسية</span><i class="bi bi-chevron-left"></i></p></a>
+                            <ul class="custom-dropdown" id="dropdown-equestrian-sports">
+                              <li><a class="products-item" href="equestrian-sports-overview.html">
+                                  <p class="products-item__title"> <span>القدرة والتحمل</span></p></a></li>
+                              <li><a class="products-item" href="equestrian-sports-overview.html">
+                                  <p class="products-item__title"> <span>البرساج</span></p></a></li>
+                              <li><a class="products-item" href="equestrian-sports-overview.html">
+                                  <p class="products-item__title"> <span>الكروس كنتري</span></p></a></li>
+                              <li><a class="products-item" href="equestrian-sports-overview.html">
+                                  <p class="products-item__title"> <span> قفز الحواجز</span></p></a></li>
+                              <li><a class="products-item" href="equestrian-sports-overview.html">
+                                  <p class="products-item__title"> <span>التقاط األوتاد</span></p></a></li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <!-- end Information about dropdown -->
+                  </li>
+                  <li class="nav-item"><a class="nav-link " href="about-us.html">من نحن</a></li>
+                  <li><a class="products-item " href="collaboration.html"> التعاون مع المنشئات </a></li>
+                  <li class="nav-item"><a class="nav-link " href="contact-us.html">تواصل معنا</a></li>
+                </li>
+              </ul>
+              <div class="cart-wrapper"><a class="nav-link custom-toggler" data-target="#dropdown-cart" href="javascript:void(0)"> <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                      <path d="M2 2H3.74001C4.82001 2 5.67 2.93 5.58 4L4.75 13.96C4.61 15.59 5.89999 16.99 7.53999 16.99H18.19C19.63 16.99 20.89 15.81 21 14.38L21.54 6.88C21.66 5.22 20.4 3.87 18.73 3.87H5.82001" stroke="#363636" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <path d="M16.25 22C16.9404 22 17.5 21.4404 17.5 20.75C17.5 20.0596 16.9404 19.5 16.25 19.5C15.5596 19.5 15 20.0596 15 20.75C15 21.4404 15.5596 22 16.25 22Z" stroke="#363636" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <path d="M8.25 22C8.94036 22 9.5 21.4404 9.5 20.75C9.5 20.0596 8.94036 19.5 8.25 19.5C7.55964 19.5 7 20.0596 7 20.75C7 21.4404 7.55964 22 8.25 22Z" stroke="#363636" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <path d="M9 8H21" stroke="#363636" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg></span>
+                  <p>عربة التسوق</p></a></div>
+            </div>
+          </div>
+          <!-- start cart dropdown -->
+          <div class="custom-dropdown" id="dropdown-cart">
+            <div class="dropdown-cart__head">
+              <h3>عناصر عربة التسوق</h3>
+            </div>
+            <div class="dropdown-cart__body">
+              <div class="cart-item">
+                <div class="cart-item__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                <div class="cart-item__content">
+                  <h3>اسم المنتج  اسم المنتج اسم المنتج </h3>
+                  <p>$499.00 <span>2X</span></p>
+                </div>
+                <button class="remove-item"><i class="bi bi-x-lg"></i></button>
+              </div>
+              <div class="cart-item">
+                <div class="cart-item__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                <div class="cart-item__content">
+                  <h3>اسم المنتج  اسم المنتج اسم المنتج </h3>
+                  <p>$499.00 <span>2X</span></p>
+                </div>
+                <button class="remove-item"><i class="bi bi-x-lg"></i></button>
+              </div>
+              <div class="cart-item">
+                <div class="cart-item__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                <div class="cart-item__content">
+                  <h3>اسم المنتج  اسم المنتج اسم المنتج </h3>
+                  <p>$499.00 <span>2X</span></p>
+                </div>
+                <button class="remove-item"><i class="bi bi-x-lg"></i></button>
+              </div>
+              <div class="cart-item">
+                <div class="cart-item__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                <div class="cart-item__content">
+                  <h3>اسم المنتج  اسم المنتج اسم المنتج </h3>
+                  <p>$499.00 <span>2X</span></p>
+                </div>
+                <button class="remove-item"><i class="bi bi-x-lg"></i></button>
+              </div>
+              <div class="cart-item">
+                <div class="cart-item__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                <div class="cart-item__content">
+                  <h3>اسم المنتج  اسم المنتج اسم المنتج </h3>
+                  <p>$499.00 <span>2X</span></p>
+                </div>
+                <button class="remove-item"><i class="bi bi-x-lg"></i></button>
+              </div>
+              <div class="cart-item">
+                <div class="cart-item__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                <div class="cart-item__content">
+                  <h3>اسم المنتج  اسم المنتج اسم المنتج </h3>
+                  <p>$499.00 <span>2X</span></p>
+                </div>
+                <button class="remove-item"><i class="bi bi-x-lg"></i></button>
+              </div>
+              <div class="cart-item">
+                <div class="cart-item__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                <div class="cart-item__content">
+                  <h3>اسم المنتج  اسم المنتج اسم المنتج </h3>
+                  <p>$499.00 <span>2X</span></p>
+                </div>
+                <button class="remove-item"><i class="bi bi-x-lg"></i></button>
+              </div>
+              <div class="cart-item">
+                <div class="cart-item__img"><img class="img-fluid" src="./images/statec.webp" alt="img"></div>
+                <div class="cart-item__content">
+                  <h3>اسم المنتج  اسم المنتج اسم المنتج </h3>
+                  <p>$499.00 <span>2X</span></p>
+                </div>
+                <button class="remove-item"><i class="bi bi-x-lg"></i></button>
+              </div>
+            </div>
+            <!-- when cart is empty when you used remove d-none-->
+            <div class="dropdown-cart__empty d-none"><i class="bi bi-emoji-frown"></i>
+              <h3>عربة التسوق فارغة</h3>
+            </div>
+            <div class="dropdown-cart__count">
+              <p>المجموع الفرعي <span>$ 10.180.00</span></p>
+            </div>
+            <div class="dropdown-cart__footer"><a class="main-button main-primary fill" href="shopping-cart.html">عرض عربة التسوق</a></div>
+          </div>
+          <!-- end cart dropdown -->
+        </div>
+      </nav>
+    </header>
+    <!-- header end-->
+    <!-- End NavBar-->
+    <!-- Start preloader-->
+    <div class="preloader-parent">
+      <div class="preloader"><img class="logo-preloader img-fluid" src="./images//logo/logo.webp" alt=""></div>
+    </div>
+    <!-- End preloader-->
+    <!-- Start Order details-->
+    <section class="order-details">
+      <div class="container">
+        <div class="main-section__header">
+          <!-- start breadcrumb-->
+          <nav class="breadcrumb-parent" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">الرئيسية</a></li>
+              <li class="breadcrumb-item"><a href="profile.html#requests">الطلبيات</a></li>
+              <li class="breadcrumb-item active">تفاصيل الطلب رقم (1921891019)</li>
+            </ol>
+          </nav>
+          <!-- end breadcrumb--><a class="main-button main-primary fill" href="track-order.html">تتبع الطلب</a>
+        </div>
+        <div class="row flex-xl-row flex-column-reverse">
+          <div class="col-xl-3">
+            <!-- start main details-->
+            <div class="main-details">
+              <div class="main-details__head">الحساب</div>
+              <div class="main-details__item">
+                <p>الحساب</p>
+                <p>2000 ريال</p>
+              </div>
+              <div class="main-details__item">
+                <p>التوصيل</p>
+                <p>200 ريال</p>
+              </div>
+              <div class="main-details__item">
+                <p>الضريبه</p>
+                <p>15%</p>
+              </div>
+              <div class="main-details__footer">
+                <p>المجموع</p>
+                <p>2500 ريال</p>
+              </div>
+            </div>
+            <!-- end main details-->
+          </div>
+          <div class="col-xl-9">
+            <div class="main-table">
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">اسم المنتج</th>
+                      <th scope="col">السعر</th>
+                      <th scope="col">الكمية</th>
+                      <th scope="col">الاجمالى</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td scope="row">
+                        <div class="item">
+                          <div class="item__img"><img class="img-fluid" src="./images/products/1.webp"></div>
+                          <div class="item__name">اسم المنتج 
+                            <div class="item__num">رقم 1 </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td>40.00 ريال</td>
+                      <td>2</td>
+                      <td>40.00 ريال</td>
+                    </tr>
+                    <tr>
+                      <td scope="row">
+                        <div class="item">
+                          <div class="item__img"><img class="img-fluid" src="./images/products/2.webp"></div>
+                          <div class="item__name">اسم المنتج 
+                            <div class="item__num">رقم 2 </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td>40.00 ريال</td>
+                      <td>2</td>
+                      <td>40.00 ريال</td>
+                    </tr>
+                    <tr>
+                      <td scope="row">
+                        <div class="item">
+                          <div class="item__img"><img class="img-fluid" src="./images/products/3.webp"></div>
+                          <div class="item__name">اسم المنتج 
+                            <div class="item__num">رقم 3 </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td>40.00 ريال</td>
+                      <td>2</td>
+                      <td>40.00 ريال</td>
+                    </tr>
+                    <tr>
+                      <td scope="row">
+                        <div class="item">
+                          <div class="item__img"><img class="img-fluid" src="./images/products/4.webp"></div>
+                          <div class="item__name">اسم المنتج 
+                            <div class="item__num">رقم 4 </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td>40.00 ريال</td>
+                      <td>2</td>
+                      <td>40.00 ريال</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="section-buttons mt-3">
+              <button class="main-button main-primary fill flex-fill">استلام الطلب</button><a class="main-button main-primary outline flex-fill" type="button" data-bs-toggle="modal" data-bs-target="#addNotificationModal">ارسال اشعار للعميل</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End Order details-->
+    <!-- Start scrollToTop-->
+    <button class="main-button scrollTo" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Scroll Top"><i class="bi bi-arrow-up"></i></button>
+    <!-- End scrollToTop-->
+    <!-- Start fixedIcons-->
+    <div class="fixed-social"><a class="fixed-icon secondary" href="profile.html#conversations" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="متابعه الشات الخاص بك">
+        <svg width="34" height="34" viewbox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10.3079 29.5849C12.3676 30.6821 14.6663 31.2541 17 31.2501C24.8701 31.2501 31.25 24.8701 31.25 17.0001C31.25 9.13 24.8701 2.75007 17 2.75007C9.12993 2.75007 2.75 9.13 2.75 17.0001C2.75 19.4226 3.35393 21.7012 4.41793 23.6962C4.66617 24.161 4.72455 24.7039 4.58078 25.2108L2.90607 31.0967L8.79336 29.4234C9.30009 29.2792 9.84299 29.3371 10.3079 29.5849ZM17 33.2858C14.332 33.2896 11.7043 32.6351 9.34978 31.3804L2.87621 33.222C2.58562 33.3046 2.27824 33.308 1.98587 33.232C1.69349 33.156 1.4267 33.0033 1.21309 32.7897C0.999477 32.5761 0.846781 32.3093 0.77078 32.0169C0.69478 31.7245 0.698234 31.4172 0.780784 31.1266L2.62107 24.653C1.36543 22.2978 0.710465 19.6691 0.714284 17.0001C0.714284 8.00628 8.00621 0.714355 17 0.714355C25.9938 0.714355 33.2857 8.00628 33.2857 17.0001C33.2857 25.9939 25.9938 33.2858 17 33.2858ZM10.8929 13.9465C10.8929 13.6765 11.0001 13.4177 11.191 13.2268C11.3819 13.0359 11.6408 12.9286 11.9107 12.9286H22.0893C22.3592 12.9286 22.6181 13.0359 22.809 13.2268C22.9999 13.4177 23.1071 13.6765 23.1071 13.9465C23.1071 14.2165 22.9999 14.4753 22.809 14.6662C22.6181 14.8571 22.3592 14.9644 22.0893 14.9644H11.9107C11.6408 14.9644 11.3819 14.8571 11.191 14.6662C11.0001 14.4753 10.8929 14.2165 10.8929 13.9465ZM10.8929 20.0536C10.8929 19.7837 11.0001 19.5248 11.191 19.3339C11.3819 19.143 11.6408 19.0358 11.9107 19.0358H18.0179C18.2878 19.0358 18.5467 19.143 18.7376 19.3339C18.9285 19.5248 19.0357 19.7837 19.0357 20.0536C19.0357 20.3236 18.9285 20.5825 18.7376 20.7734C18.5467 20.9643 18.2878 21.0715 18.0179 21.0715H11.9107C11.6408 21.0715 11.3819 20.9643 11.191 20.7734C11.0001 20.5825 10.8929 20.3236 10.8929 20.0536Z" fill="white"></path>
+        </svg></a><a class="fixed-icon live" href="live.html" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="لايف فيديو">
+        <svg width="38" height="38" viewbox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g clip-path="url(#clip0_1_803)">
+            <path d="M30.875 15.8334H7.125C3.19675 15.8334 0 19.0302 0 22.9584V30.8751C0 34.8033 3.19675 38.0001 7.125 38.0001H30.875C34.8032 38.0001 38 34.8033 38 30.8751V22.9584C38 19.0302 34.8032 15.8334 30.875 15.8334ZM36.4167 30.8751C36.4167 33.9309 33.9308 36.4167 30.875 36.4167H7.125C4.06917 36.4167 1.58333 33.9309 1.58333 30.8751V22.9584C1.58333 19.9026 4.06917 17.4167 7.125 17.4167H30.875C33.9308 17.4167 36.4167 19.9026 36.4167 22.9584V30.8751ZM11.0833 32.4584C11.0833 32.8954 10.7287 33.2501 10.2917 33.2501H7.125C5.81558 33.2501 4.75 32.1845 4.75 30.8751V21.3751C4.75 20.9381 5.10467 20.5834 5.54167 20.5834C5.97867 20.5834 6.33333 20.9381 6.33333 21.3751V30.8751C6.33333 31.3121 6.68958 31.6667 7.125 31.6667H10.2917C10.7287 31.6667 11.0833 32.0214 11.0833 32.4584ZM28.5 22.9584V26.1251H32.4583C32.8953 26.1251 33.25 26.4797 33.25 26.9167C33.25 27.3537 32.8953 27.7084 32.4583 27.7084H28.5V30.8751C28.5 31.3121 28.8563 31.6667 29.2917 31.6667H32.4583C32.8953 31.6667 33.25 32.0214 33.25 32.4584C33.25 32.8954 32.8953 33.2501 32.4583 33.2501H29.2917C27.9823 33.2501 26.9167 32.1845 26.9167 30.8751V22.9584C26.9167 21.649 27.9823 20.5834 29.2917 20.5834H32.4583C32.8953 20.5834 33.25 20.9381 33.25 21.3751C33.25 21.8121 32.8953 22.1667 32.4583 22.1667H29.2917C28.8563 22.1667 28.5 22.5214 28.5 22.9584ZM14.25 21.3751V32.4584C14.25 32.8954 13.8953 33.2501 13.4583 33.2501C13.0213 33.2501 12.6667 32.8954 12.6667 32.4584V21.3751C12.6667 20.9381 13.0213 20.5834 13.4583 20.5834C13.8953 20.5834 14.25 20.9381 14.25 21.3751ZM6.40458 6.33658C6.09583 6.02783 6.09583 5.52591 6.40458 5.21716C13.3507 -1.72734 24.6493 -1.72734 31.5954 5.21716C31.9042 5.52591 31.9042 6.02783 31.5954 6.33658C31.4403 6.49175 31.2376 6.56775 31.0349 6.56775C30.8323 6.56775 30.6296 6.49016 30.4744 6.33658C24.149 0.00958067 13.851 0.00958067 7.524 6.33658C7.21525 6.64533 6.71333 6.64533 6.40458 6.33658ZM27.1178 9.69641C22.6433 5.22191 15.3568 5.22191 10.8823 9.69641C10.5735 10.0052 10.0716 10.0052 9.76283 9.69641C9.45408 9.38766 9.45408 8.88575 9.76283 8.577C14.8564 3.48341 23.1436 3.48341 28.2372 8.577C28.5459 8.88575 28.5459 9.38766 28.2372 9.69641C28.082 9.85158 27.8793 9.92758 27.6767 9.92758C27.474 9.92758 27.2713 9.85 27.1162 9.69641H27.1178ZM19 9.50008C21.2198 9.50008 23.3083 10.3646 24.8773 11.9352C25.1861 12.244 25.1861 12.7459 24.8773 13.0547C24.7222 13.2098 24.5195 13.2858 24.3168 13.2858C24.1142 13.2858 23.9115 13.2082 23.7563 13.0547C22.4849 11.7832 20.7955 11.0834 18.9984 11.0834C17.2013 11.0834 15.5119 11.7832 14.2405 13.0547C13.9318 13.3634 13.4298 13.3634 13.1211 13.0547C12.8123 12.7459 12.8123 12.244 13.1211 11.9352C14.6902 10.3646 16.7786 9.50008 18.9984 9.50008H19ZM25.2985 21.611L21.9814 32.2257C21.7898 32.84 21.2262 33.2533 20.5833 33.2533C19.9405 33.2533 19.3768 32.84 19.1852 32.2257L15.8682 21.611C15.7383 21.1946 15.9695 20.7497 16.3875 20.6198C16.8134 20.4884 17.2488 20.7227 17.3803 21.1392L20.5817 31.3881L23.7833 21.1392C23.9147 20.7227 24.3517 20.4868 24.776 20.6198C25.194 20.7497 25.4252 21.1946 25.2953 21.611H25.2985Z" fill="white"></path>
+          </g>
+          <defs>
+            <clippath id="clip0_1_803">
+              <rect width="38" height="38" fill="white"></rect>
+            </clippath>
+          </defs>
+        </svg></a></div>
+    <!-- End fixedIcons-->
+    <!-- Start footer-->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__wrapper">
+          <div class="footer__col footer__info">
+            <div class="footer__logo"><img src="./images/logo/logo-w.webp" alt="img"></div>
+            <p class="footer__desc">هذا النص هو مثال لنص يمكـن أن يستبـدل في نفس المساحـة، لقد تم توليد هذا النص من مولد النص العربى حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى إضافة إلى زيادة هذا النص هو مثال لنص يمكـن أن يستبـدل في نفس المساحـة</p>
+          </div>
+          <div class="footer__col footer__links"> 
+            <h3 class="footer__head">روابط سريعة </h3>
+            <ul class="mobile_links"> 
+              <li> <a href="index.html">
+                  <p>الرئيسية</p></a></li>
+              <li> <a href="about-us.html">
+                  <p>من نحن</p></a></li>
+              <li> <a href="#.html">
+                  <p>الخدمات</p></a></li>
+              <li> <a href="#.html">
+                  <p>المنتجات</p></a></li>
+              <li> <a href="#.html">
+                  <p>المتاجر</p></a></li>
+              <li> <a href="blogs.html">
+                  <p>المدونة</p></a></li>
+              <li> <a href="contact-us.html">
+                  <p>تواصل معانا</p></a></li>
+              <li> <a href="terms-conditions.html">
+                  <p>الشروط والأحكام</p></a></li>
+              <li> <a href="privacy-policy.html">
+                  <p>شروط الاستبدال والإرجاع</p></a></li>
+            </ul>
+          </div>
+          <div class="footer__col footer__links">
+            <h3 class="footer__head">القائمة البريدية </h3>
+            <ul class="mobile_links">
+              <li> 
+                <p>اشترك معنا  الان حتى يصلك جميع الاحداث و المستجدات</p>
+              </li>
+              <li> 
+                <div class="footer__form">
+                  <form action="#">
+                    <div class="input-group">
+                      <input class="form-control" type="email" placeholder="ادخل البريد الالكترونى">
+                      <button type="submit">ارسال</button>
+                    </div>
+                  </form>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="footer__col footer__links">
+            <h3 class="footer__head">تواصل معنا</h3>
+            <ul class="mobile_links"> 
+              <li> <a href="tel:+966 123456789">
+                  <p> 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                      <path d="M21.97 18.33C21.97 18.69 21.89 19.06 21.72 19.42C21.55 19.78 21.33 20.12 21.04 20.44C20.55 20.98 20.01 21.37 19.4 21.62C18.8 21.87 18.15 22 17.45 22C16.43 22 15.34 21.76 14.19 21.27C13.04 20.78 11.89 20.12 10.75 19.29C9.6 18.45 8.51 17.52 7.47 16.49C6.44 15.45 5.51 14.36 4.68 13.22C3.86 12.08 3.2 10.94 2.72 9.81C2.24 8.67 2 7.58 2 6.54C2 5.86 2.12 5.21 2.36 4.61C2.6 4 2.98 3.44 3.51 2.94C4.15 2.31 4.85 2 5.59 2C5.87 2 6.15 2.06 6.4 2.18C6.66 2.3 6.89 2.48 7.07 2.74L9.39 6.01C9.57 6.26 9.7 6.49 9.79 6.71C9.88 6.92 9.93 7.13 9.93 7.32C9.93 7.56 9.86 7.8 9.72 8.03C9.59 8.26 9.4 8.5 9.16 8.74L8.4 9.53C8.29 9.64 8.24 9.77 8.24 9.93C8.24 10.01 8.25 10.08 8.27 10.16C8.3 10.24 8.33 10.3 8.35 10.36C8.53 10.69 8.84 11.12 9.28 11.64C9.73 12.16 10.21 12.69 10.73 13.22C11.27 13.75 11.79 14.24 12.32 14.69C12.84 15.13 13.27 15.43 13.61 15.61C13.66 15.63 13.72 15.66 13.79 15.69C13.87 15.72 13.95 15.73 14.04 15.73C14.21 15.73 14.34 15.67 14.45 15.56L15.21 14.81C15.46 14.56 15.7 14.37 15.93 14.25C16.16 14.11 16.39 14.04 16.64 14.04C16.83 14.04 17.03 14.08 17.25 14.17C17.47 14.26 17.7 14.39 17.95 14.56L21.26 16.91C21.52 17.09 21.7 17.3 21.81 17.55C21.91 17.8 21.97 18.05 21.97 18.33Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10"></path>
+                      <path d="M18.5 9C18.5 8.4 18.03 7.48 17.33 6.73C16.69 6.04 15.84 5.5 15 5.5" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <path d="M22 9C22 5.13 18.87 2 15 2" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg><span> +966 123456789</span>
+                  </p></a></li>
+              <li> <a href="mailto:info@gmail.com">
+                  <p> 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                      <path d="M2 8.5C2 5 4 3.5 7 3.5H17C20 3.5 22 5 22 8.5V15.5C22 19 20 20.5 17 20.5H7" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <path d="M17 9L13.87 11.5C12.84 12.32 11.15 12.32 10.12 11.5L7 9" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <path d="M2 16.5H8" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <path d="M2 12.5H5" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg><span> info@gmail.com</span>
+                  </p></a></li>
+              <li> <a href="https://maps.app.goo.gl/VCaLdYmPLueAay8F9"> 
+                  <p> 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
+                      <path d="M12 13.4299C13.7231 13.4299 15.12 12.0331 15.12 10.3099C15.12 8.58681 13.7231 7.18994 12 7.18994C10.2769 7.18994 8.88 8.58681 8.88 10.3099C8.88 12.0331 10.2769 13.4299 12 13.4299Z" stroke="#292D32" stroke-width="1.5"></path>
+                      <path d="M3.62001 8.49C5.59001 -0.169998 18.42 -0.159997 20.38 8.5C21.53 13.58 18.37 17.88 15.6 20.54C13.59 22.48 10.41 22.48 8.39001 20.54C5.63001 17.88 2.47001 13.57 3.62001 8.49Z" stroke="#292D32" stroke-width="1.5"></path>
+                    </svg><span>المملكة العربية السعودية - جدة</span>
+                  </p></a></li>
+            </ul>
+            <ul class="social"> 
+              <li> <a href="#"><i class="bi bi-facebook"></i></a></li>
+              <li> <a href="#"><i class="bi bi-youtube"></i></a></li>
+              <li> <a href="#"><i class="bi bi-linkedin"></i></a></li>
+              <li> <a href="#"><i class="bi bi-twitter-x"></i></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__copyright">
+          <p>جميع الحقوق محفوظة @ <a class="mx-2" href="https://ocoda.com">أكودا</a>  
+            <script>document.write(new Date().getFullYear())</script> 
+          </p><img class="img-fluid" src="./images/icons/Payment.svg " alt="img">
+        </div>
+      </div>
+    </footer>
+    <!-- End footer-->
+    <!-- Start Scripts -->
+    <!-- jquery script CDN-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <!-- bootstrap script CDN-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <!-- owl.carousel script CDN-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <!-- wow script CDN-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <!-- lazy script CDN-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.11/jquery.lazy.min.js"></script>
+    <!-- nice-select script CDN-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
+    <!-- Counter-Up script CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Counter-Up/1.0.0/jquery.counterup.js"></script>
+    <!-- fancy box script CDN-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
+    <!-- Date Range Picker script CDN-->
+    <script src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+    <!-- leaflet script CDN-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://unpkg.com/leaflet-geosearch@3.0.0/dist/geosearch.umd.js"></script>
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    <script src="./js/owl-init.js" type="module"></script>
+    <script src="./js/script.js" type="module"></script>
+  </body>
+</html>
